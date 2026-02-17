@@ -1,0 +1,345 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="OpenGoat | Autonomous AI Organizations"
+  description="OpenGoat lets you build hierarchical AI organizations of OpenClaw agents. CLI-first, open source, and built for real project work."
+>
+  <main>
+    <section class="hero wrap">
+      <div class="reveal" data-reveal>
+        <span class="label">Open-Source</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy reveal" data-reveal>
+          <h1>Run your AI team like a company</h1>
+          <p class="muted">
+            Hire a CEO, managers, and specialists. Give them a goal. Let them handle the rest. Powered by OpenClaw.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/marian2js/opengoat" target="_blank" rel="noopener">
+              View on GitHub
+            </a>
+            <a class="btn btn-ghost" href="#quickstart">Quick start</a>
+          </div>
+        </div>
+
+        <div class="hero-art reveal" data-reveal>
+          <div class="logo-orb" data-parallax>
+            <img src="/opengoat-logo.png" alt="OpenGoat logo" />
+          </div>
+          <p class="hero-note">No subscriptions. No hosted lock-in. Just your organization, your runtime.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="reveal" data-reveal>
+        <h2>What makes it OpenGoat</h2>
+      </div>
+      <div class="grid-3">
+      <article class="card reveal" data-reveal>
+          <h3>Define an Organization</h3>
+          <p class="muted">
+            Agents don't only shape their <strong>SOUL</strong>, but also their <strong>ROLE</strong>, and the organization's <strong>VISION</strong>, <strong>MISSION</strong>, and <strong>VALUES</strong>.
+          </p>
+        </article>
+        <article class="card reveal" data-reveal>
+          <h3>Hierarchy is first-class</h3>
+          <p class="muted">
+            Agents have managers and reportees. They work according to their role and position.
+          </p>
+        </article>
+        <article class="card reveal" data-reveal>
+          <h3>Specialized Tools</h3>
+          <p class="muted">
+            Managers run on OpenClaw, specialists can run on Claude Code, Codex, Cursor, OpenCode, and even Lovable.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="split">
+        <div class="reveal" data-reveal>
+          <h2>Clear hierarchy and roles</h2>
+          <p class="muted">
+            Managers break down tasks and delegate, specialists do the work. Agents are better at coordinating when they clearly understand they role and resposibilities.
+          </p>
+        </div>
+        <aside class="card org-map reveal" data-reveal>
+          <div class="node node-top">ceo</div>
+          <div class="org-line"></div>
+          <div class="node-row">
+            <div class="node">cto</div>
+            <div class="node">designer</div>
+            <div class="node">engineer</div>
+          </div>
+          <div class="org-line short"></div>
+          <div class="node-row">
+            <div class="node node-small">task owner</div>
+            <div class="node node-small">reportee</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="quickstart">
+      <div class="reveal" data-reveal>
+        <h2>Quick start</h2>
+      </div>
+      <div class="terminal reveal" data-reveal>
+        <div class="terminal-head">
+          <span class="terminal-dot"></span>
+          <span class="terminal-dot"></span>
+          <span class="terminal-dot"></span>
+        </div>
+        <code>
+$ npm i -g openclaw opengoat
+$ openclaw onboard
+$ opengoat start
+
+# then open http://127.0.0.1:19123
+# message the CEO, shape the org, and run work
+        </code>
+      </div>
+      <div class="pill-row reveal" data-reveal>
+        <span class="pill">CLI-first</span>
+        <span class="pill">OpenClaw-first runtime</span>
+        <span class="pill">ACP support</span>
+        <span class="pill">Docker-ready</span>
+      </div>
+    </section>
+
+    <footer class="section wrap reveal" data-reveal>
+      <p class="muted">
+        OpenGoat is MIT licensed and built in the open.
+        <a class="inline-link" href="https://github.com/marian2js/opengoat" target="_blank" rel="noopener">Contribute on GitHub</a>.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const revealNodes = document.querySelectorAll("[data-reveal]");
+    const parallaxNodes = document.querySelectorAll("[data-parallax]");
+    const progressBar = document.getElementById("scroll-progress");
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.14 }
+    );
+
+    revealNodes.forEach((node) => revealObserver.observe(node));
+
+    const updateScrollFx = () => {
+      const max = document.body.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? (window.scrollY / max) * 100 : 0;
+      if (progressBar) progressBar.style.width = `${progress}%`;
+
+      const parallax = window.scrollY * 0.08;
+      parallaxNodes.forEach((node) => {
+        node.style.transform = `translateY(${parallax}px)`;
+      });
+    };
+
+    updateScrollFx();
+    window.addEventListener("scroll", updateScrollFx, { passive: true });
+    window.addEventListener("resize", updateScrollFx);
+  </script>
+
+  <style>
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr;
+      gap: clamp(1.4rem, 4vw, 3.2rem);
+      align-items: center;
+      margin-top: 1.2rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 4.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      max-width: 17ch;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-copy p {
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.72rem;
+      margin-top: 1.2rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 0.62rem 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(154, 190, 237, 0.5);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-2), var(--brand-1));
+      color: #081225;
+      border-color: rgba(195, 220, 250, 0.38);
+    }
+
+    .btn-ghost {
+      background: rgba(14, 24, 43, 0.5);
+    }
+
+    .hero-art {
+      display: grid;
+      justify-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-orb {
+      width: min(100%, 24rem);
+      aspect-ratio: 1;
+      border-radius: 999px;
+      padding: 0.7rem;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(191, 221, 255, 0.75), rgba(120, 174, 241, 0.35) 58%, rgba(44, 88, 158, 0.32)),
+        rgba(35, 73, 130, 0.28);
+      border: 1px solid rgba(160, 198, 246, 0.48);
+      box-shadow: 0 28px 70px rgba(86, 138, 221, 0.25);
+      transition: transform 0.2s ease-out;
+    }
+
+    .logo-orb img {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid rgba(222, 238, 255, 0.7);
+    }
+
+    .hero-note {
+      color: var(--ink-3);
+      font-size: 0.92rem;
+      text-align: center;
+      max-width: 30ch;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .org-map {
+      padding-block: 1.3rem;
+    }
+
+    .node-row {
+      display: flex;
+      gap: 0.45rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .node {
+      border: 1px solid var(--line);
+      background: rgba(10, 21, 39, 0.8);
+      border-radius: 999px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.77rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-3);
+      font-family: var(--mono);
+    }
+
+    .node-small {
+      color: var(--ok);
+      border-color: rgba(156, 224, 175, 0.3);
+    }
+
+    .node-top {
+      margin-inline: auto;
+      width: max-content;
+    }
+
+    .org-line {
+      width: 2px;
+      height: 1rem;
+      margin-inline: auto;
+      background: linear-gradient(to bottom, rgba(158, 192, 237, 0.7), transparent);
+    }
+
+    .org-line.short {
+      height: 0.8rem;
+    }
+
+    .pill-row {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 0.36rem 0.62rem;
+      font-size: 0.74rem;
+      color: var(--ink-2);
+      background: rgba(15, 28, 49, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: var(--mono);
+    }
+
+    .inline-link {
+      color: var(--brand-1);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 4.8rem;
+      }
+    }
+  </style>
+</Layout>

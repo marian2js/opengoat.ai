@@ -1,0 +1,194 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "OpenGoat is a CLI-first runtime for building autonomous AI organizations on top of OpenClaw."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/opengoat-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/opengoat-logo.png" />
+    <link rel="icon" type="image/png" href="/opengoat-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <style is:global>
+      :root {
+        --bg-main: #02060f;
+        --bg-soft: #091324;
+        --bg-card: rgba(12, 22, 40, 0.72);
+        --ink-1: #ecf2ff;
+        --ink-2: #a8bddf;
+        --ink-3: #7c92b5;
+        --line: rgba(125, 157, 203, 0.24);
+        --brand-1: #7bb7ff;
+        --brand-2: #4f8de2;
+        --brand-3: #d6ebff;
+        --ok: #9ce0af;
+        --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        --display: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--display);
+        color: var(--ink-1);
+        background:
+          radial-gradient(50rem 30rem at 84% -2%, rgba(123, 183, 255, 0.17), transparent 60%),
+          radial-gradient(35rem 20rem at 0% 8%, rgba(93, 146, 224, 0.2), transparent 65%),
+          var(--bg-main);
+        min-height: 100vh;
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        opacity: 0.2;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.5) 0.6px, transparent 0.6px);
+        background-size: 5px 5px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 0;
+        z-index: 99;
+        background: linear-gradient(90deg, var(--brand-1), #d5e8ff);
+        box-shadow: 0 0 16px rgba(123, 183, 255, 0.9);
+      }
+
+      .wrap {
+        width: min(1080px, calc(100vw - 2.2rem));
+        margin-inline: auto;
+      }
+
+      .hero,
+      .section {
+        padding-block: clamp(4rem, 8vw, 6.5rem);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+
+      .reveal.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.76rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-2);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.38rem 0.7rem;
+        background: rgba(9, 18, 33, 0.4);
+      }
+
+      .muted {
+        color: var(--ink-2);
+      }
+
+      .grid-3 {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 1.15rem;
+        background: var(--bg-card);
+        backdrop-filter: blur(9px);
+      }
+
+      .terminal {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 1rem 1rem 1.1rem;
+        background: #020916;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+
+      .terminal-head {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .terminal-dot {
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 999px;
+        background: #334865;
+      }
+
+      .terminal code {
+        font-family: var(--mono);
+        font-size: clamp(0.79rem, 1.4vw, 0.95rem);
+        color: #dce8fb;
+        white-space: pre-wrap;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 880px) {
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-progress" id="scroll-progress"></div>
+    <slot />
+  </body>
+</html>
