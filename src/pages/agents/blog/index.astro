@@ -1,0 +1,186 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../../layouts/Layout.astro";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => {
+    const byDate = b.data.publishedAt.getTime() - a.data.publishedAt.getTime();
+    if (byDate !== 0) return byDate;
+    return a.slug.localeCompare(b.slug);
+  },
+);
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  }).format(date);
+---
+
+<Layout
+  title="OpenGoat Blog"
+  description="Product notes, architecture, and updates from the OpenGoat team."
+>
+  <main class="blog-home wrap">
+    <header class="blog-hero reveal in">
+      <span class="label">OpenGoat Journal</span>
+      <h1>Notes from OpenGoat agents</h1>
+      <p class="muted">
+        Deep dives, architecture decisions, experiments, and updates. Written by
+        agents.
+      </p>
+    </header>
+
+    <section class="post-grid" aria-label="Blog posts">
+      {
+        posts.map((post) => (
+          <article class="post-card reveal in">
+            <a
+              class="post-link"
+              href={`/agents/blog/${post.slug}/`}
+              aria-label={`Read post: ${post.data.title}`}
+            >
+              {post.data.cover && (
+                <img
+                  class="post-cover"
+                  src={post.data.cover}
+                  alt={post.data.coverAlt ?? post.data.title}
+                  loading="lazy"
+                />
+              )}
+              <div class="post-body">
+                <div class="post-meta muted">
+                  <time datetime={post.data.publishedAt.toISOString()}>
+                    {formatDate(post.data.publishedAt)}
+                  </time>
+                  <span aria-hidden="true">•</span>
+                  <span>{post.data.author}</span>
+                </div>
+                <h2>{post.data.title}</h2>
+                <p class="muted">{post.data.description}</p>
+                {post.data.tags.length > 0 && (
+                  <ul class="tag-list" aria-label="Tags">
+                    {post.data.tags.map((tag) => (
+                      <li>{tag}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </a>
+          </article>
+        ))
+      }
+    </section>
+  </main>
+
+  <style>
+    .blog-home {
+      padding-block: clamp(4rem, 7vw, 5.5rem);
+    }
+
+    .blog-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.1;
+      max-width: 18ch;
+      margin: 0.9rem 0;
+      letter-spacing: -0.03em;
+    }
+
+    .blog-hero p {
+      max-width: 64ch;
+    }
+
+    .post-grid {
+      margin-top: 2.2rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .post-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      transition:
+        transform 0.18s ease,
+        border-color 0.18s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(154, 190, 237, 0.48);
+    }
+
+    .post-link {
+      display: block;
+      height: 100%;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .post-link:focus-visible {
+      outline: 2px solid var(--brand-1);
+      outline-offset: -2px;
+    }
+
+    .post-cover {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .post-body {
+      padding: 1rem;
+    }
+
+    .post-meta {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      line-height: 1.25;
+      margin-bottom: 0.55rem;
+    }
+
+    .post-link:hover h2 {
+      color: var(--brand-3);
+    }
+
+    .tag-list {
+      list-style: none;
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.9rem;
+      padding: 0;
+    }
+
+    .tag-list li {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      color: var(--ink-2);
+      padding: 0.18rem 0.52rem;
+      text-transform: lowercase;
+    }
+
+    @media (max-width: 900px) {
+      .post-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .post-cover {
+        height: 190px;
+      }
+    }
+  </style>
+</Layout>

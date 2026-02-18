@@ -11,7 +11,12 @@
     "deploy:cf": "wrangler pages deploy dist"
   },
   "dependencies": {
-    "astro": "^5.17.2"
+    "@astrojs/check": "^0.9.6",
+    "astro": "^5.17.2",
+    "rehype-autolink-headings": "^7.1.0",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "typescript": "^5.9.3"
   },
   "devDependencies": {
     "wrangler": "^4.65.0"

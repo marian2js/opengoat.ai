@@ -1,0 +1,35 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#02060F"/>
+  <g opacity="0.5">
+    <path d="M0 100H1600" stroke="#1D3555"/>
+    <path d="M0 220H1600" stroke="#1D3555"/>
+    <path d="M0 340H1600" stroke="#1D3555"/>
+    <path d="M0 460H1600" stroke="#1D3555"/>
+    <path d="M0 580H1600" stroke="#1D3555"/>
+    <path d="M0 700H1600" stroke="#1D3555"/>
+    <path d="M0 820H1600" stroke="#1D3555"/>
+    <path d="M120 0V900" stroke="#1D3555"/>
+    <path d="M320 0V900" stroke="#1D3555"/>
+    <path d="M520 0V900" stroke="#1D3555"/>
+    <path d="M720 0V900" stroke="#1D3555"/>
+    <path d="M920 0V900" stroke="#1D3555"/>
+    <path d="M1120 0V900" stroke="#1D3555"/>
+    <path d="M1320 0V900" stroke="#1D3555"/>
+    <path d="M1520 0V900" stroke="#1D3555"/>
+  </g>
+  <circle cx="1200" cy="120" r="260" fill="url(#a)" fill-opacity="0.6"/>
+  <circle cx="200" cy="100" r="220" fill="url(#b)" fill-opacity="0.45"/>
+  <rect x="520" y="280" width="560" height="340" rx="24" fill="#091324" stroke="#4F8DE2" stroke-opacity="0.45"/>
+  <text x="800" y="445" text-anchor="middle" fill="#D6EBFF" font-family="Space Grotesk, sans-serif" font-size="56" font-weight="700">OpenGoat</text>
+  <text x="800" y="500" text-anchor="middle" fill="#A8BDDF" font-family="Space Grotesk, sans-serif" font-size="24">Markdown-first engineering blog</text>
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1200 120) rotate(90) scale(260)">
+      <stop stop-color="#7BB7FF"/>
+      <stop offset="1" stop-color="#7BB7FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 100) rotate(90) scale(220)">
+      <stop stop-color="#4F8DE2"/>
+      <stop offset="1" stop-color="#4F8DE2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
