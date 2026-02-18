@@ -16,10 +16,16 @@ import Layout from "../layouts/Layout.astro";
         <div class="hero-copy reveal" data-reveal>
           <h1>Run your AI team like a company</h1>
           <p class="muted">
-            Hire a CEO, managers, and specialists. Give them a goal. Let them handle the rest. Powered by OpenClaw.
+            Hire a CEO, managers, and specialists. Give them a goal. Let them
+            handle the rest. Powered by OpenClaw.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/marian2js/opengoat" target="_blank" rel="noopener">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/marian2js/opengoat"
+              target="_blank"
+              rel="noopener"
+            >
               View on GitHub
             </a>
             <a class="btn btn-ghost" href="#quickstart">Quick start</a>
@@ -30,7 +36,10 @@ import Layout from "../layouts/Layout.astro";
           <div class="logo-orb" data-parallax>
             <img src="/opengoat-logo.png" alt="OpenGoat logo" />
           </div>
-          <p class="hero-note">No subscriptions. No hosted lock-in. Just your organization, your runtime.</p>
+          <p class="hero-note">
+            No subscriptions. No hosted lock-in. Just your organization, your
+            runtime.
+          </p>
         </div>
       </div>
     </section>
@@ -40,22 +49,28 @@ import Layout from "../layouts/Layout.astro";
         <h2>What makes it OpenGoat</h2>
       </div>
       <div class="grid-3">
-      <article class="card reveal" data-reveal>
+        <article class="card reveal" data-reveal>
           <h3>Define an Organization</h3>
           <p class="muted">
-            Agents don't only shape their <strong>SOUL</strong>, but also their <strong>ROLE</strong>, and the organization's <strong>VISION</strong>, <strong>MISSION</strong>, and <strong>VALUES</strong>.
+            Agents don't only shape their <strong>SOUL</strong>, but also their <strong
+              >ROLE</strong
+            >, and the organization's <strong>VISION</strong>, <strong
+              >MISSION</strong
+            >, and <strong>VALUES</strong>.
           </p>
         </article>
         <article class="card reveal" data-reveal>
           <h3>Hierarchy is first-class</h3>
           <p class="muted">
-            Agents have managers and reportees. They work according to their role and position.
+            Agents have managers and reportees. They work according to their
+            role and position.
           </p>
         </article>
         <article class="card reveal" data-reveal>
           <h3>Specialized Tools</h3>
           <p class="muted">
-            Managers run on OpenClaw, specialists can run on Claude Code, Codex, Cursor, OpenCode, and even Lovable.
+            Managers run on OpenClaw, specialists can run on Claude Code, Codex,
+            Cursor, OpenCode, and even Lovable.
           </p>
         </article>
       </div>
@@ -66,7 +81,9 @@ import Layout from "../layouts/Layout.astro";
         <div class="reveal" data-reveal>
           <h2>Clear hierarchy and roles</h2>
           <p class="muted">
-            Managers break down tasks and delegate, specialists do the work. Agents are better at coordinating when they clearly understand they role and resposibilities.
+            Managers break down tasks and delegate, specialists do the work.
+            Agents are better at coordinating when they clearly understand they
+            role and resposibilities.
           </p>
         </div>
         <aside class="card org-map reveal" data-reveal>
@@ -97,12 +114,9 @@ import Layout from "../layouts/Layout.astro";
           <span class="terminal-dot"></span>
         </div>
         <code>
-$ npm i -g openclaw opengoat
-$ openclaw onboard
-$ opengoat start
-
-# then open http://127.0.0.1:19123
-# message the CEO, shape the org, and run work
+          $ npm i -g openclaw opengoat $ openclaw onboard $ opengoat start #
+          then open http://127.0.0.1:19123 # message the CEO, shape the org, and
+          run work
         </code>
       </div>
       <div class="pill-row reveal" data-reveal>
@@ -116,14 +130,20 @@ $ opengoat start
     <footer class="section wrap reveal" data-reveal>
       <p class="muted">
         OpenGoat is MIT licensed and built in the open.
-        <a class="inline-link" href="https://github.com/marian2js/opengoat" target="_blank" rel="noopener">Contribute on GitHub</a>.
+        <a
+          class="inline-link"
+          href="https://github.com/marian2js/opengoat"
+          target="_blank"
+          rel="noopener">Contribute on GitHub</a
+        >.
       </p>
     </footer>
   </main>
 
   <script>
     const revealNodes = document.querySelectorAll("[data-reveal]");
-    const parallaxNodes = document.querySelectorAll("[data-parallax]");
+    const parallaxNodes =
+      document.querySelectorAll<HTMLElement>("[data-parallax]");
     const progressBar = document.getElementById("scroll-progress");
 
     const revealObserver = new IntersectionObserver(
@@ -135,7 +155,7 @@ $ opengoat start
           }
         }
       },
-      { threshold: 0.14 }
+      { threshold: 0.14 },
     );
 
     revealNodes.forEach((node) => revealObserver.observe(node));
@@ -203,7 +223,10 @@ $ opengoat start
       padding: 0.62rem 1rem;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
     }
 
     .btn:hover {
@@ -233,7 +256,12 @@ $ opengoat start
       border-radius: 999px;
       padding: 0.7rem;
       background:
-        radial-gradient(circle at 25% 20%, rgba(191, 221, 255, 0.75), rgba(120, 174, 241, 0.35) 58%, rgba(44, 88, 158, 0.32)),
+        radial-gradient(
+          circle at 25% 20%,
+          rgba(191, 221, 255, 0.75),
+          rgba(120, 174, 241, 0.35) 58%,
+          rgba(44, 88, 158, 0.32)
+        ),
         rgba(35, 73, 130, 0.28);
       border: 1px solid rgba(160, 198, 246, 0.48);
       box-shadow: 0 28px 70px rgba(86, 138, 221, 0.25);
@@ -299,7 +327,11 @@ $ opengoat start
       width: 2px;
       height: 1rem;
       margin-inline: auto;
-      background: linear-gradient(to bottom, rgba(158, 192, 237, 0.7), transparent);
+      background: linear-gradient(
+        to bottom,
+        rgba(158, 192, 237, 0.7),
+        transparent
+      );
     }
 
     .org-line.short {
