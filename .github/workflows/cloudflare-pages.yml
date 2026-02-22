@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Pages
+name: Site CI
 
 on:
   push:
@@ -7,11 +7,10 @@ on:
   workflow_dispatch:
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      deployments: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,12 +26,3 @@ jobs:
 
       - name: Build site
         run: npm run build
-
-      - name: Publish to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: opengoat-ai
-          directory: dist
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
